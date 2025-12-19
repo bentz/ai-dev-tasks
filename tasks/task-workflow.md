@@ -42,7 +42,8 @@ AI **不得修改本文件内容**，只能读取并遵守。
 - 如果不指定worker，则从当前可用的worker中选则一个进行，并回复到对话中，如：“我现在是worker-1，现在开始执行”
 - AI 必须：
   - 将当前 worker-id 视为固定值（如 `worker-1`），只操作对应的 worker 状态文件；
-  - 不得修改其他 worker 的状态文件。
+  - 不得修改其他 worker 的状态文件
+  - 如当前worker都被占用，则回复到对话中，如：“当前无可用worker，请确认”，并终止执行。
 
 ### 2.2 任务选择策略（单 worker 视角）
 
@@ -101,13 +102,13 @@ AI **不得修改本文件内容**，只能读取并遵守。
    - 如需修改额外文件，须在 `Plan` 或 `Progress Log` 中说明原因。
 
 5. **运行命令**
-   - 根据 {任务描述md} 的 `Commands` 列表，依次运行命令（例如 `npm test xxx`、`npm lint`）；
+   - 根据 {任务描述md} 的 `Commands` 列表，依次运行命令（例如 `pnpm test xxx`、`pnpm lint`）；
    - 在当前 worker 状态文件的 `Progress Log` 和 `Result` 区域记录每条命令及通过/失败情况；
    - 不得运行未在 `Commands` 中声明的其他命令。
 
 6. **验收与状态更新**
    - 若所有命令执行成功，且自检认为满足 `Acceptance` 条款：
-     - 将 `tasks/queue.md` 中该任务的 `status` 改为 `done`；
+     - 将 `tasks/queue.md` 中该任务的 `status` 改为 `done`，并删除当前行；
      - 在 {任务描述md} 的 `Meta.status` 中改为 `done`（如存在该字段）；
      - 在 {任务描述md} 的 `Notes` 区域末尾追加一条“完成说明”；
      - 在当前 worker 状态文件中：
@@ -173,7 +174,7 @@ AI 不得修改其他 worker 的状态文件，也不得在当前执行任务之
   - 不得执行可能删除文件、修改 git 历史或访问远程网络的命令（例如 `rm -rf`、`git reset --hard` 等）。
 
 - 代码范围：
-  - 优先修改 {任务描述md} 中 `Files` 列出文件或 `Module` 列出模块目录；
+  - 优先修改 {任务描述md} 中 `Files` 列出文件；
   - 如需修改其他文件，必须在 `Plan` 或 `Progress Log` 中说明原因；
   - 禁止对 `.env*`、CI/CD 配置、生产部署相关脚本进行任何修改。
 

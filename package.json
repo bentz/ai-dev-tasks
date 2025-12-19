@@ -1,0 +1,23 @@
+{
+  "name": "ai-dev-tasks",
+  "version": "1.0.0",
+  "description": "1. 在项目根目录创建`tasks`目录，并在`tasks`目录下创建`items`目录，在`items`目录下复制`000-example-task.md`文件 2. 将 `010-task-workflow.mdc` 复制到 `.cursor/rules` 中",
+  "main": "index.js",
+  "bin": {
+    "ai-dev-tasks": "./bin/init.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bentz/ai-dev-tasks.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bentz/ai-dev-tasks/issues"
+  },
+  "homepage": "https://github.com/bentz/ai-dev-tasks#readme"
+}
